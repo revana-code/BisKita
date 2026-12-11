@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bis Kita — Integrasi Rute, Alur Naik dan Official Merch</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            transit: {
+              blue: '#0B4F9F',
+              royal: '#1D4ED8',
+              sky: '#0284C7',
+              light: '#EFF6FF',
+            },
+            softyellow: {
+              cream: '#FEFCE8',
+              warm: '#FEF9C3',
+              butter: '#FEF08A',
+              gold: '#FDE047',
+              amber: '#B45309',
+            }
+          },
+          boxShadow: {
+            'gojek': '0 4px 20px -2px rgba(11, 79, 159, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
+            'gojek-lg': '0 12px 32px -4px rgba(11, 79, 159, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      .print-only-container {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="pb-24 md:pb-12 selection:bg-softyellow-butter selection:text-transit-blue">
+
+  <!-- ===================================================================== -->
+  <!-- SECTION: TOP HEADER (DESKTOP & MOBILE)                                -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#opening-landing" onclick="navigateTo('merch')" class="flex items-center gap-2 group">
+        <div class="w-8 h-8 rounded-xl bg-transit-blue flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+          <svg class="w-4 h-4 text-softyellow-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="5" y="4" width="14" height="14" rx="2.5"/>
+            <path d="M5 10h14M8.5 14.5h.01M15.5 14.5h.01M8 18v2M16 18v2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-bold text-base tracking-tight text-transit-blue">BIS KITA</span>
+          </div>
+          <p class="text-[10px] text-slate-500 hidden sm:block" data-i18n="tagline">Bus Inovatif, Solusi Transportasi Perkotaan Terintegrasi dan Andal</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100/90 p-1 rounded-full border border-slate-200/70">
+        <button onclick="navigateTo('merch')" data-nav="merch" class="nav-pill px-3.5 py-1 rounded-full text-xs font-semibold transition-all bg-transit-blue text-white shadow-xs flex items-center gap-1.5">
+          <span data-i18n="navMerch">Official Merch</span>
+        </button>
+        <button onclick="navigateTo('rute')" data-nav="rute" class="nav-pill px-3.5 py-1 rounded-full text-xs font-semibold text-slate-600 hover:text-transit-blue transition-all">
+          <span data-i18n="navRoutes">Rute dan Koridor</span>
+        </button>
+        <button onclick="navigateTo('alur')" data-nav="alur" class="nav-pill px-3.5 py-1 rounded-full text-xs font-semibold text-slate-600 hover:text-transit-blue transition-all">
+          <span data-i18n="navFlow">Alur Naik dan Turun</span>
+        </button>
+      </nav>
+
+      <!-- Right Actions: Language Toggle & Cart Drawer Trigger -->
+      <div class="flex items-center gap-1.5">
+        <button id="langToggleBtn" onclick="toggleLanguage()" class="px-2.5 py-1 rounded-full text-[11px] font-bold border border-slate-200 bg-softyellow-cream hover:bg-softyellow-warm text-transit-blue transition-colors flex items-center gap-1" title="Ganti Bahasa atau Switch Language">
+          <span id="langBadge">ID</span>
+          <span class="text-slate-400">atau</span>
+          <span class="text-slate-500">EN</span>
+        </button>
+
+        <button onclick="toggleCart(true)" class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-transit-blue hover:bg-transit-royal text-white text-xs font-semibold shadow-xs transition-all active:scale-95">
+          <svg class="w-3.5 h-3.5 text-softyellow-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 12H5L6 7zm3 0V5a3 3 0 016 0v2" />
+          </svg>
+          <span class="hidden sm:inline" data-i18n="cartBtn">Keranjang</span>
+          <span id="headerCartCount" class="min-w-[18px] h-4 px-1 rounded-full bg-softyellow-gold text-slate-900 text-[10px] font-extrabold flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION: MAIN CONTENT CONTAINER                                       -->
+  <!-- ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 space-y-6">
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- GOJEK-INSPIRED OPENING LANDING PAGE HERO (BEFORE MERCH)             -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="opening-landing" class="relative rounded-[26px] bg-gradient-to-br from-transit-blue via-[#0E59B5] to-transit-sky text-white p-5 sm:p-8 lg:p-10 shadow-gojek-lg overflow-hidden">
+      <div class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-softyellow-gold/15 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-sky-300/15 blur-2xl"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <!-- Left Column: Gojek-Style Bold Opening Copy + Quick Route Bar -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs border border-white/20 text-[11px] font-semibold text-softyellow-gold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span data-i18n="openingStatus">Layanan Beroperasi • 05:00 – 21:00 WIB</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-xl sm:text-3xl lg:text-[32px] tracking-tight leading-tight text-white" data-i18n="officialSlogan">
+            Bus Inovatif, Solusi Transportasi Perkotaan Terintegrasi dan Andal
+          </h1>
+
+          <p class="text-xs sm:text-sm text-blue-100/95 max-w-xl leading-relaxed" data-i18n="openingDesc">
+            Satu platform untuk cek koridor halte, panduan naik dan turun bus, hingga belanja merchandise resmi komuter Bis Kita dalam hitungan detik.
+          </p>
+
+          <!-- Gojek-Style Floating Quick Search & Action Pill -->
+          <div class="bg-white rounded-2xl sm:rounded-full p-1.5 shadow-lg flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 max-w-xl">
+            <div class="flex items-center gap-2 px-3 py-1.5 flex-1">
+              <svg class="w-4 h-4 text-transit-blue shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+              </svg>
+              <input
+                type="text"
+                id="openingSearchInput"
+                onkeydown="if(event.key==='Enter'){ triggerOpeningSearch(); }"
+                placeholder="Mau turun di halte mana hari ini?"
+                class="w-full text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none bg-transparent"
+              />
+            </div>
+            <button
+              type="button"
+              onclick="triggerOpeningSearch()"
+              class="px-5 py-2.5 rounded-xl sm:rounded-full bg-softyellow-gold hover:bg-softyellow-butter text-slate-900 font-display font-bold text-xs transition-all shrink-0"
+              data-i18n="openingSearchBtn"
+            >
+              Cari Rute
+            </button>
+          </div>
+
+          <!-- Quick Launch Chips -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button onclick="navigateTo('merch')" class="px-3.5 py-1.5 rounded-full bg-softyellow-cream hover:bg-softyellow-warm text-transit-blue text-xs font-bold transition-all">
+              <span data-i18n="openingCtaMerch">Belanja Official Merch</span>
+            </button>
+            <button onclick="navigateTo('rute')" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs font-semibold transition-all">
+              <span data-i18n="openingCtaRoute">Lihat Semua Koridor</span>
+            </button>
+            <button onclick="navigateTo('alur')" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs font-semibold transition-all">
+              <span data-i18n="openingCtaFlow">Panduan Naik dan Turun</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Opening Visual Showcase Card + Metrics -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="rounded-[20px] bg-white/12 backdrop-blur-sm p-2.5 border border-white/25 shadow-xl">
+            <div id="openingHeroFrame" class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-softyellow-cream border border-softyellow-gold">
+              <!-- Populated by renderHeroMedia() -->
+            </div>
+          </div>
+
+          <!-- Compact Trust Stats Bar -->
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl bg-white/10 border border-white/15 py-2 px-2">
+              <div class="font-display font-extrabold text-sm text-softyellow-gold">4 Koridor</div>
+              <div class="text-[10px] text-blue-100" data-i18n="statCorridors">Rute Terintegrasi</div>
+            </div>
+            <div class="rounded-xl bg-white/10 border border-white/15 py-2 px-2">
+              <div class="font-display font-extrabold text-sm text-softyellow-gold">Rp4.000</div>
+              <div class="text-[10px] text-blue-100" data-i18n="statFare">Tarif Non-Tunai</div>
+            </div>
+            <div class="rounded-xl bg-white/10 border border-white/15 py-2 px-2">
+              <div class="font-display font-extrabold text-sm text-softyellow-gold">10–15 mnt</div>
+              <div class="text-[10px] text-blue-100" data-i18n="statHeadway">Waktu Tunggu</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 1 (TOP PRIORITY): OFFICIAL MERCHANDISE STOREFRONT (3-COL)   -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="section-merch" class="rounded-[22px] bg-gradient-to-b from-softyellow-cream via-white to-white border border-softyellow-gold/80 p-4 sm:p-6 shadow-gojek space-y-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2.5">
+        <div>
+          <div class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-softyellow-butter text-softyellow-amber border border-softyellow-gold text-[10px] font-bold tracking-wide mb-1.5">
+            <span data-i18n="sec3Badge">OFFICIAL MERCHANDISE KOMUTER</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-transit-blue tracking-tight" data-i18n="sec3Title">
+            Merchandise Resmi Komuter Bis Kita
+          </h2>
+          <p class="text-[11px] sm:text-xs text-slate-600 mt-0.5 max-w-2xl" data-i18n="sec3Subtitle">
+            Klik area slot foto pada masing-masing produk di bawah untuk menambahkan atau mengganti foto produk secara langsung.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3-COLUMN RESPONSIVE MERCHANDISE GRID -->
+      <div id="merchGridContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Rendered dynamically by renderMerchandiseGrid() -->
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 2: INTERACTIVE ROUTE & CORRIDOR EXPLORER (RUTE & KORIDOR)   -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="section-rute" class="space-y-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+        <div>
+          <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-softyellow-warm text-softyellow-amber border border-softyellow-gold mb-1" data-i18n="sec1Badge">
+            Eksplorasi Rute dan Halte
+          </span>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900" data-i18n="sec1Title">
+            Koridor dan Jadwal Bis Kita
+          </h2>
+        </div>
+
+        <!-- Search Stop Input -->
+        <div class="relative w-full sm:w-64">
+          <input
+            type="text"
+            id="stopSearchInput"
+            oninput="handleStopSearch(this.value)"
+            placeholder="Cari halte, stasiun, atau landmark..."
+            class="w-full pl-8 pr-7 py-2 rounded-full bg-white border border-slate-200 text-xs focus:outline-none focus:border-transit-blue focus:ring-2 focus:ring-transit-blue/15"
+          />
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <button id="clearSearchBtn" onclick="clearStopSearch()" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-700 text-[11px] font-bold">✕</button>
+        </div>
+      </div>
+
+      <!-- Gojek-Style Corridor Pill Tabs -->
+      <div id="corridorTabsContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Corridor Info Summary & Interactive Stop Diagram -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left 7 Cols: Vertical Transit Line Diagram -->
+        <div class="lg:col-span-7 bg-white rounded-[20px] p-4 sm:p-5 shadow-gojek border border-slate-100">
+          <div id="corridorHeaderBanner" class="rounded-xl bg-softyellow-cream border border-softyellow-butter p-3.5 mb-4 flex flex-wrap items-center justify-between gap-2">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <div id="stopsTimelineContainer" class="space-y-0">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Selected Stop Inspector Card & Fare Info -->
+        <div class="lg:col-span-5 space-y-3.5">
+          <div id="stopDetailCard" class="bg-white rounded-[20px] p-4 sm:p-5 shadow-gojek border border-slate-100 sticky top-18">
+            <!-- Populated when user clicks any stop -->
+          </div>
+
+          <!-- Fare & Payment Methods Card -->
+          <div class="rounded-[20px] bg-gradient-to-br from-softyellow-cream to-softyellow-warm border border-softyellow-gold p-4">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-softyellow-amber" data-i18n="fareBadge">Tarif dan Pembayaran</span>
+              <span class="px-2 py-0.5 rounded-full bg-transit-blue text-white text-[11px] font-bold">Rp4.000</span>
+            </div>
+            <p class="text-[11px] text-slate-700 leading-relaxed mb-2.5" data-i18n="fareDesc">
+              Pembayaran non-tunai 100%. Siapkan kartu uang elektronik dengan saldo minimal Rp 10.000 atau gunakan QRIS Tap di perangkat Tap-On-Bus.
+            </p>
+            <div class="flex flex-wrap gap-1">
+              <span class="px-2 py-0.5 rounded-md bg-white text-transit-blue font-bold text-[10px] border border-blue-100">Mandiri e-Money</span>
+              <span class="px-2 py-0.5 rounded-md bg-white text-transit-blue font-bold text-[10px] border border-blue-100">BCA Flazz</span>
+              <span class="px-2 py-0.5 rounded-md bg-white text-transit-blue font-bold text-[10px] border border-blue-100">BNI TapCash</span>
+              <span class="px-2 py-0.5 rounded-md bg-white text-transit-blue font-bold text-[10px] border border-blue-100">BRI Brizzi</span>
+              <span class="px-2 py-0.5 rounded-md bg-transit-blue text-softyellow-gold font-bold text-[10px]">QRIS Tap</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 3: VISUAL PASSENGER JOURNEY & FLOW (ALUR NAIK-TURUN)        -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="section-alur" class="space-y-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+        <div>
+          <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-softyellow-warm text-softyellow-amber border border-softyellow-gold mb-1" data-i18n="sec2Badge">
+            Panduan Penumpang
+          </span>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900" data-i18n="sec2Title">
+            Alur Naik dan Turun Bis Kita (5 Langkah)
+          </h2>
+        </div>
+
+        <!-- Do's & Don'ts Toggle Switch -->
+        <div class="inline-flex p-1 rounded-full bg-slate-200/80 self-start sm:self-auto">
+          <button id="modeStepsBtn" onclick="toggleFlowMode('steps')" class="px-3.5 py-1 rounded-full text-[11px] font-bold bg-transit-blue text-white transition-all" data-i18n="tab5Steps">
+            5 Langkah Perjalanan
+          </button>
+          <button id="modeDosBtn" onclick="toggleFlowMode('dos')" class="px-3.5 py-1 rounded-full text-[11px] font-bold text-slate-600 hover:text-transit-blue transition-all" data-i18n="tabDosDonts">
+            Etika dan Aturan
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode A: Interactive 5-Step Boarding Stepper -->
+      <div id="flowStepsView" class="bg-white rounded-[20px] p-4 sm:p-6 shadow-gojek border border-slate-100">
+        <div id="stepperButtonsRow" class="grid grid-cols-5 gap-1.5 sm:gap-2.5 mb-5">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div id="activeStepContent" class="rounded-xl bg-softyellow-cream/70 border border-softyellow-butter p-4 sm:p-5 transition-all">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div class="mt-4 flex items-center justify-between">
+          <button id="prevStepBtn" onclick="changeStep(-1)" class="px-3.5 py-1.5 rounded-full border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed">
+            ← <span data-i18n="prevBtn">Sebelumnya</span>
+          </button>
+          <span id="stepCounterLabel" class="text-[11px] font-bold text-slate-500">Langkah 1 dari 5</span>
+          <button id="nextStepBtn" onclick="changeStep(1)" class="px-4 py-1.5 rounded-full bg-transit-blue hover:bg-transit-royal text-white text-xs font-semibold transition-all">
+            <span data-i18n="nextBtn">Langkah Berikutnya</span> →
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode B: Etika & Do's / Don'ts View -->
+      <div id="flowDosView" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-[20px] p-4 sm:p-5 shadow-gojek border-t-4 border-transit-blue">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-6 h-6 rounded-lg bg-transit-light text-transit-blue text-xs font-bold flex items-center justify-center">✓</span>
+            <h3 class="font-display font-bold text-sm text-transit-blue" data-i18n="dosTitle">Wajib Dilakukan</h3>
+          </div>
+          <ul id="dosList" class="space-y-2 text-xs text-slate-700"></ul>
+        </div>
+
+        <div class="bg-softyellow-cream rounded-[20px] p-4 sm:p-5 shadow-gojek border-t-4 border-amber-500">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-6 h-6 rounded-lg bg-softyellow-butter text-softyellow-amber text-xs font-bold flex items-center justify-center">✕</span>
+            <h3 class="font-display font-bold text-sm text-softyellow-amber" data-i18n="dontsTitle">Hindari Saat di Bus</h3>
+          </div>
+          <ul id="dontsList" class="space-y-2 text-xs text-slate-700"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- SECTION 4: PRINTABLE / DOWNLOADABLE ROUTE & ORDER SUMMARY           -->
+    <!-- ------------------------------------------------------------------- -->
+    <section class="rounded-[20px] bg-white border border-slate-200/90 p-4 sm:p-5 shadow-gojek flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 no-print">
+      <div class="space-y-0.5">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-transit-blue"></span>
+          <h3 class="font-display font-bold text-sm text-slate-900" data-i18n="summaryBarTitle">Ringkasan Perjalanan dan Pesanan Merch</h3>
+        </div>
+        <p class="text-[11px] text-slate-500" data-i18n="summaryBarDesc">
+          Simpan atau cetak kartu panduan rute koridor pilihanmu beserta ringkasan keranjang belanja.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+        <button onclick="openSummaryModal()" class="flex-1 sm:flex-none px-4 py-2 rounded-full bg-softyellow-warm hover:bg-softyellow-butter text-softyellow-amber border border-softyellow-gold text-[11px] font-bold transition-colors">
+          <span data-i18n="viewSummaryBtn">Lihat dan Cetak Ringkasan</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION: STICKY GOJEK-STYLE BOTTOM NAVIGATION BAR (MOBILE)            -->
+  <!-- ===================================================================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] no-print">
+    <div class="grid grid-cols-4 gap-1">
+      <button onclick="navigateTo('merch')" data-mobile-nav="merch" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl bg-softyellow-warm text-transit-blue font-bold">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 12H5L6 7zm3 0V5a3 3 0 016 0v2" />
+        </svg>
+        <span class="text-[10px]" data-i18n="mNavMerch">Merch</span>
+      </button>
+
+      <button onclick="navigateTo('rute')" data-mobile-nav="rute" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 font-semibold">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 16V9a3 3 0 013-3h7" stroke-linecap="round"/>
+        </svg>
+        <span class="text-[10px]" data-i18n="mNavRoute">Rute</span>
+      </button>
+
+      <button onclick="navigateTo('alur')" data-mobile-nav="alur" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 font-semibold">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+        <span class="text-[10px]" data-i18n="mNavFlow">Alur Naik</span>
+      </button>
+
+      <button onclick="toggleCart(true)" class="relative flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:text-transit-blue font-semibold">
+        <div class="relative">
+          <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h2l1.5 9h9l1.5-6H7" /><circle cx="9.5" cy="18.5" r="1"/><circle cx="15.5" cy="18.5" r="1"/>
+          </svg>
+          <span id="mobileCartCount" class="absolute -top-1 -right-2 min-w-[14px] h-3.5 px-1 rounded-full bg-softyellow-gold text-slate-900 text-[9px] font-extrabold flex items-center justify-center">0</span>
+        </div>
+        <span class="text-[10px]" data-i18n="mNavCart">Keranjang</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION: QUICK-VIEW PRODUCT MODAL                                     -->
+  <!-- ===================================================================== -->
+  <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm no-print">
+    <div class="bg-white rounded-[22px] max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100">
+      <div id="quickViewContent"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION: SLIDE-OVER SHOPPING CART & CHECKOUT RECEIPT DRAWER           -->
+  <!-- ===================================================================== -->
+  <div id="cartDrawerBackdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs transition-opacity no-print"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col no-print">
+    <div class="px-4 py-3.5 bg-transit-blue text-white flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-lg bg-softyellow-gold text-slate-900 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 12H5L6 7zm3 0V5a3 3 0 016 0v2" />
+          </svg>
+        </span>
+        <div>
+          <h3 class="font-display font-bold text-sm" data-i18n="cartDrawerTitle">Keranjang Bis Kita Merch</h3>
+          <p class="text-[10px] text-blue-100" data-i18n="cartDrawerSub">Ambil di Halte Utama atau Kirim Kurir</p>
+        </div>
+      </div>
+      <button onclick="toggleCart(false)" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white text-xs font-bold">✕</button>
+    </div>
+
+    <div id="cartDrawerBody" class="flex-1 overflow-y-auto p-4 space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div id="cartDrawerFooter" class="p-4 bg-softyellow-cream border-t border-softyellow-gold space-y-2.5">
+      <!-- Populated dynamically -->
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION: PRINTABLE ROUTE & ORDER SUMMARY MODAL                        -->
+  <!-- ===================================================================== -->
+  <div id="summaryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-[22px] max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl border border-slate-200 print-only-container">
+      <div id="summaryModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION: TOAST NOTIFICATION BANNER (NON-BLOCKING FEEDBACK)            -->
+  <!-- ===================================================================== -->
+  <div id="toastBanner" class="fixed bottom-16 md:bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900 text-white text-[11px] font-semibold shadow-xl border border-softyellow-gold/50 no-print">
+    <span class="w-1.5 h-1.5 rounded-full bg-softyellow-gold"></span>
+    <span id="toastMessage">Berhasil ditambahkan ke keranjang!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // === VS CODE PHOTO & MERCHANDISE CONFIG (EDITABLE DIRECTLY IN VS CODE) ===
+    // =========================================================================
+    const SITE_MEDIA = {
+      heroBanner: {
+        photoPath: './assets/images/hero-biskita.jpg',
+        altId: 'Armada Bis Kita Modern dan Halte Terintegrasi',
+        altEn: 'Modern Bis Kita Fleet and Integrated Shelter'
+      }
+    };
+
+    const MERCHANDISE_ITEMS = [
+      {
+        id: 'merch-windbreaker',
+        photoPath: './assets/images/merch-jacket.jpg',
+        badgeId: 'Reflektif dan Anti-Gerimis',
+        badgeEn: 'Reflective and Water-Repellent',
+        nameId: 'Bis Kita Reflective Windbreaker Jacket',
+        nameEn: 'Bis Kita Reflective Windbreaker Jacket',
+        shortDescId: 'Jaket komuter ringan tahan angin dan gerimis dengan list reflektif jalur koridor Bis Kita.',
+        shortDescEn: 'Lightweight windproof and water-repellent commuter jacket with Bis Kita reflective corridor piping.',
+        fullDescId: 'Dirancang khusus untuk komuter harian Bis Kita. Menggunakan bahan taslan crinkle water-repellent yang sejuk, dilengkapi garis reflektif menyala saat terkena sorot lampu malam di halte, serta saku tersembunyi khusus kartu e-Money di lengan kiri.',
+        fullDescEn: 'Engineered specifically for daily Bis Kita commuters. Crafted from breathable water-repellent crinkle taslan with night-visibility reflective corridor piping and a dedicated left-sleeve tap-card pocket.',
+        price: 185000,
+        variantLabelId: 'Pilih Ukuran',
+        variantLabelEn: 'Select Size',
+        variants: ['S', 'M', 'L', 'XL'],
+        specsId: ['Material Taslan Water-Repellent', 'Lis Reflektif 360° Malam Hari', 'Saku Kartu Tap-On-Bus di Lengan', 'Warna Transit Blue dan Soft Yellow'],
+        specsEn: ['Water-Repellent Taslan Fabric', '360° Night Reflective Piping', 'Sleeve Tap-On-Bus Card Pocket', 'Transit Blue and Soft Yellow Accent'],
+        svgType: 'jacket',
+        photoFit: 'object-cover'
+      },
+      {
+        id: 'merch-plushie',
+        photoPath: './assets/images/merch-plushie.jpg',
+        badgeId: 'Slot Kartu Tap-On-Bus',
+        badgeEn: 'Built-in Tap-On-Bus Slot',
+        nameId: 'NFC E-Money Bus Plushie',
+        nameEn: 'NFC E-Money Bus Plushie',
+        shortDescId: 'Gantungan boneka armada Bis Kita dengan slot kartu e-Money di bagian bawah untuk tap langsung!',
+        shortDescEn: 'Mini Bis Kita bus mascot charm with an underside transit card sleeve for effortless Tap-On-Bus!',
+        fullDescId: 'Tinggal tempelkan boneka Bis Kita ke mesin Tap-On-Bus tanpa perlu repot mengeluarkan kartu dari dompet! Dilengkapi kait carabiner kokoh untuk tas ransel dan slot mika bening muat untuk e-Money, Flazz, TapCash, maupun Brizzi.',
+        fullDescEn: 'Simply tap your Bis Kita bus plushie directly onto the onboard reader without digging through your wallet! Includes a sturdy backpack carabiner and a clear card sleeve fitting e-Money, Flazz, TapCash, or Brizzi.',
+        price: 95000,
+        variantLabelId: 'Pilih Edisi Livery',
+        variantLabelEn: 'Select Livery Edition',
+        variants: ['Kuning-Biru Klasik', 'Koridor 1 Special'],
+        specsId: ['Muat 1 Kartu Uang Elektronik Standar', 'Sinyal NFC Tembus Tanpa Keluarkan Kartu', 'Bahan Velboa Lembut dan Carabiner Logam', 'Ukuran Ringkas 11 x 6 x 6 cm'],
+        specsEn: ['Fits 1 Standard Transit Smartcard', 'NFC-Transparent Tap Without Removal', 'Soft Velboa Plush and Metal Carabiner', 'Compact 11 x 6 x 6 cm Size'],
+        svgType: 'plushie',
+        photoFit: 'object-contain p-3'
+      },
+      {
+        id: 'merch-umbrella',
+        photoPath: './assets/images/merch-umbrella.jpg',
+        badgeId: 'Peta Koridor Minimalis',
+        badgeEn: 'Minimalist Corridor Map',
+        nameId: 'Compact Corridor Foldable Umbrella',
+        nameEn: 'Compact Corridor Foldable Umbrella',
+        shortDescId: 'Payung lipat ringkas anti-angin dengan cetakan peta skematik koridor Bis Kita di sisi dalam.',
+        shortDescEn: 'Windproof compact foldable umbrella featuring minimalist Bis Kita corridor map graphics.',
+        fullDescId: 'Siap hadapi hujan tropis saat menuju halte. Rangka fiber 8-tulang tahan terpaan angin, lapisan dalam UV-block bermotif peta jalur integrasi Bis Kita, dan ukuran lipat 24 cm yang mudah masuk ke saku tas komuter.',
+        fullDescEn: 'Stay ready for tropical showers on your walk to the shelter. Built with an 8-rib wind-resistant fiberglass frame, UV-block inner canopy printed with the Bis Kita transit map, and a 24 cm folded length.',
+        price: 65000,
+        variantLabelId: 'Pilih Varian Kanopi',
+        variantLabelEn: 'Select Canopy Style',
+        variants: ['Cobalt Blue', 'Soft Butter Yellow'],
+        specsId: ['Rangka Fiber 8-Rib Tahan Angin', 'Grafis Peta Koridor Bis Kita', 'Lapisan Anti-UV dan Cepat Kering', 'Panjang Lipat Hanya 24 cm'],
+        specsEn: ['Wind-Resistant 8-Rib Fiber Frame', 'Bis Kita Corridor Schematic Print', 'Quick-Dry and UV-Block Coating', 'Ultra-Compact 24 cm Folded'],
+        svgType: 'umbrella',
+        photoFit: 'object-cover'
+      }
+    ];
+
+    // =========================================================================
+    // === SECTION: TRANSIT CORRIDOR & BOARDING FLOW DATA                    ===
+    // =========================================================================
+    const CORRIDORS_DATA = [
+      {
+        id: 'K1',
+        code: 'KORIDOR 1',
+        nameId: 'Terminal Baranangsiang — Bubulak (via Cidangiang)',
+        nameEn: 'Baranangsiang Terminal — Bubulak (via Cidangiang)',
+        hours: '05:00 – 21:00 WIB',
+        headwayId: 'Setiap 10–12 menit',
+        headwayEn: 'Every 10–12 mins',
+        color: '#0B4F9F',
+        stops: [
+          {
+            id: 'k1-s1',
+            name: 'Halte Terminal Baranangsiang',
+            area: 'Tanah Baru dan Pusat Kota',
+            isHub: true,
+            connections: ['Koridor 2', 'Transjabodetabek', 'Angkot 03'],
+            facilitiesId: 'Ruang tunggu teduh, petugas halte, akses landai kursi roda, titik ambil Official Merch.',
+            facilitiesEn: 'Shaded waiting bay, shelter staff, wheelchair ramp, Official Merch pickup point.',
+            landmarkId: 'Gerbang Tol Jagorawi dan Botani Square',
+            landmarkEn: 'Jagorawi Toll Gate and Botani Square'
+          },
+          {
+            id: 'k1-s2',
+            name: 'Halte Cidangiang atau Botani',
+            area: 'Jl. Cidangiang',
+            isHub: false,
+            connections: ['Koridor 3'],
+            facilitiesId: 'Shelter modern, papan informasi rute digital, lantai pemandu tunanetra.',
+            facilitiesEn: 'Modern shelter, digital route display, tactile paving.',
+            landmarkId: 'Mal Botani Square dan IPB Baranangsiang',
+            landmarkEn: 'Botani Square Mall and IPB Baranangsiang'
+          },
+          {
+            id: 'k1-s3',
+            name: 'Halte Balai Kota atau Tugu Kujang',
+            area: 'Jl. Ir. H. Juanda',
+            isHub: true,
+            connections: ['Koridor 2', 'Feeder F1'],
+            facilitiesId: 'Integrasi jalur pedestrian Kebun Raya, kursi prioritas, penerangan malam.',
+            facilitiesEn: 'Kebun Raya pedestrian integration, priority seating, night lighting.',
+            landmarkId: 'Tugu Kujang dan Kebun Raya Bogor',
+            landmarkEn: 'Kujang Monument and Bogor Botanical Gardens'
+          },
+          {
+            id: 'k1-s4',
+            name: 'Halte Stasiun Kereta Kota',
+            area: 'Jl. Nyi Raja Permas',
+            isHub: true,
+            connections: ['KRL Commuter Line', 'Koridor 2', 'Koridor 3'],
+            facilitiesId: 'Jembatan penyeberangan terintegrasi stasiun, petugas bantu, akses difabel.',
+            facilitiesEn: 'Direct station skybridge integration, staff assistance, full accessibility.',
+            landmarkId: 'Stasiun KRL dan Alun-Alun Kota',
+            landmarkEn: 'KRL Train Station and City Square'
+          },
+          {
+            id: 'k1-s5',
+            name: 'Halte Pasar Gunung Batu',
+            area: 'Jl. Raya Gunung Batu',
+            isHub: false,
+            connections: ['Feeder F1'],
+            facilitiesId: 'Shelter beratap, penanda antrean penumpang prioritas.',
+            facilitiesEn: 'Covered shelter, priority boarding queue markers.',
+            landmarkId: 'Sentra Kuliner Gunung Batu',
+            landmarkEn: 'Gunung Batu Culinary Center'
+          },
+          {
+            id: 'k1-s6',
+            name: 'Terminal Bubulak',
+            area: 'Bogor Barat',
+            isHub: true,
+            connections: ['Koridor 2', 'Feeder F1'],
+            facilitiesId: 'Terminal akhir koridor, area istirahat armada, musala dan toilet umum.',
+            facilitiesEn: 'Corridor terminus, fleet layover bay, prayer room and public restrooms.',
+            landmarkId: 'Terminal Terpadu Bubulak dan IPB Dramaga',
+            landmarkEn: 'Bubulak Integrated Terminal and IPB Dramaga'
+          }
+        ]
+      },
+      {
+        id: 'K2',
+        code: 'KORIDOR 2',
+        nameId: 'Ciawi — Stasiun Kota — Bubulak',
+        nameEn: 'Ciawi — City Station — Bubulak',
+        hours: '05:00 – 21:00 WIB',
+        headwayId: 'Setiap 12–15 menit',
+        headwayEn: 'Every 12–15 mins',
+        color: '#0284C7',
+        stops: [
+          {
+            id: 'k2-s1',
+            name: 'Halte Sub-Terminal Ciawi',
+            area: 'Ciawi Selatan',
+            isHub: true,
+            connections: ['Angkutan Puncak atau Sukabumi'],
+            facilitiesId: 'Shelter besar, area parkir sepeda, petugas informasi rute.',
+            facilitiesEn: 'Large shelter, bike rack area, route information officer.',
+            landmarkId: 'Simpang Ciawi dan RSUD Ciawi',
+            landmarkEn: 'Ciawi Junction and Ciawi Regional Hospital'
+          },
+          {
+            id: 'k2-s2',
+            name: 'Halte Harjasari atau Tajur',
+            area: 'Jl. Raya Tajur',
+            isHub: false,
+            connections: ['Angkot 01'],
+            facilitiesId: 'Shelter ramah difabel, lampu penerangan LED tenaga surya.',
+            facilitiesEn: 'Accessible ramp shelter, solar LED lighting.',
+            landmarkId: 'Pusat Tas dan Kuliner Tajur',
+            landmarkEn: 'Tajur Bag and Culinary District'
+          },
+          {
+            id: 'k2-s3',
+            name: 'Halte Sukasari atau Lippo Plaza',
+            area: 'Jl. Siliwangi',
+            isHub: false,
+            connections: ['Koridor 3'],
+            facilitiesId: 'Area tunggu luas, dekat penyeberangan zebra cross.',
+            facilitiesEn: 'Spacious waiting area, adjacent to signalized crosswalk.',
+            landmarkId: 'Lippo Plaza Ekalokasari',
+            landmarkEn: 'Lippo Plaza Ekalokasari'
+          },
+          {
+            id: 'k2-s4',
+            name: 'Halte Stasiun Kereta Kota',
+            area: 'Pusat Transit',
+            isHub: true,
+            connections: ['KRL Commuter Line', 'Koridor 1', 'Koridor 3'],
+            facilitiesId: 'Hub utama multi-koridor, ramp kursi roda, titik ambil Merch.',
+            facilitiesEn: 'Main multi-corridor hub, wheelchair ramp, Merch pickup counter.',
+            landmarkId: 'Stasiun KRL dan Taman Topi',
+            landmarkEn: 'KRL Station and Taman Topi'
+          },
+          {
+            id: 'k2-s5',
+            name: 'Terminal Bubulak',
+            area: 'Bogor Barat',
+            isHub: true,
+            connections: ['Koridor 1', 'Feeder F1'],
+            facilitiesId: 'Hub terminus barat, ruang tunggu terpadu.',
+            facilitiesEn: 'Western terminus hub, integrated waiting lounge.',
+            landmarkId: 'Terminal Bubulak',
+            landmarkEn: 'Bubulak Terminal'
+          }
+        ]
+      },
+      {
+        id: 'K3',
+        code: 'KORIDOR 3',
+        nameId: 'Ciparigi — Warung Jambu — Stasiun Kota',
+        nameEn: 'Ciparigi — Warung Jambu — City Station',
+        hours: '05:15 – 20:45 WIB',
+        headwayId: 'Setiap 12 menit',
+        headwayEn: 'Every 12 mins',
+        color: '#1D4ED8',
+        stops: [
+          {
+            id: 'k3-s1',
+            name: 'Halte Ciparigi Utara',
+            area: 'Bogor Utara',
+            isHub: false,
+            connections: ['Feeder F1'],
+            facilitiesId: 'Shelter teduh dengan jadwal keberangkatan real-time.',
+            facilitiesEn: 'Shaded shelter with live departure schedule board.',
+            landmarkId: 'Perumahan Ciparigi dan Jl. KS Tubun',
+            landmarkEn: 'Ciparigi Residential and KS Tubun St.'
+          },
+          {
+            id: 'k3-s2',
+            name: 'Halte Warung Jambu atau Jambu Dua',
+            area: 'Jl. Pajajaran Utara',
+            isHub: true,
+            connections: ['Transjabodetabek', 'Koridor 1'],
+            facilitiesId: 'Hub persimpangan utara, jembatan penyeberangan orang (JPO).',
+            facilitiesEn: 'Northern intersection hub, pedestrian overpass.',
+            landmarkId: 'Plaza Jambu Dua dan RS Azra',
+            landmarkEn: 'Jambu Dua Plaza and Azra Hospital'
+          },
+          {
+            id: 'k3-s3',
+            name: 'Halte Taman Kencana atau PMI',
+            area: 'Jl. Pajajaran',
+            isHub: false,
+            connections: ['Koridor 1'],
+            facilitiesId: 'Akses pedestrian hijau, kursi tunggu nyaman.',
+            facilitiesEn: 'Green pedestrian access, ergonomic shelter bench.',
+            landmarkId: 'Taman Kencana dan RS PMI',
+            landmarkEn: 'Kencana Park and PMI Hospital'
+          },
+          {
+            id: 'k3-s4',
+            name: 'Halte Stasiun Kereta Kota',
+            area: 'Pusat Transit',
+            isHub: true,
+            connections: ['KRL Commuter Line', 'Koridor 1', 'Koridor 2'],
+            facilitiesId: 'Integrasi langsung stasiun KRL.',
+            facilitiesEn: 'Direct KRL commuter rail integration.',
+            landmarkId: 'Stasiun KRL dan Alun-Alun',
+            landmarkEn: 'KRL Station and City Square'
+          }
+        ]
+      },
+      {
+        id: 'F1',
+        code: 'FEEDER F1',
+        nameId: 'Feeder Kawasan Permukiman — Hub Stasiun dan Bubulak',
+        nameEn: 'Residential Feeder — Station and Bubulak Hub',
+        hours: '05:30 – 20:00 WIB',
+        headwayId: 'Setiap 15 menit',
+        headwayEn: 'Every 15 mins',
+        color: '#B45309',
+        stops: [
+          {
+            id: 'f1-s1',
+            name: 'Halte Taman Yasmin Sektor 6',
+            area: 'Yasmin Barat',
+            isHub: false,
+            connections: ['Koridor 1'],
+            facilitiesId: 'Shelter ramah sepeda lipat dan stroller.',
+            facilitiesEn: 'Folding bike and stroller friendly shelter.',
+            landmarkId: 'Transmart Yasmin dan RS Hermina',
+            landmarkEn: 'Transmart Yasmin and Hermina Hospital'
+          },
+          {
+            id: 'f1-s2',
+            name: 'Halte Sempur atau Lapangan',
+            area: 'Bogor Tengah',
+            isHub: false,
+            connections: ['Koridor 1', 'Koridor 3'],
+            facilitiesId: 'Dekat taman olahraga dan jalur lari.',
+            facilitiesEn: 'Adjacent to sports park and jogging track.',
+            landmarkId: 'Lapangan Sempur',
+            landmarkEn: 'Sempur Field'
+          },
+          {
+            id: 'f1-s3',
+            name: 'Halte Stasiun Kereta Kota',
+            area: 'Pusat Transit',
+            isHub: true,
+            connections: ['KRL Commuter Line', 'Koridor 1', 'Koridor 2', 'Koridor 3'],
+            facilitiesId: 'Titik transit utama ke seluruh koridor Bis Kita.',
+            facilitiesEn: 'Primary transfer point to all Bis Kita corridors.',
+            landmarkId: 'Stasiun KRL',
+            landmarkEn: 'KRL Station'
+          }
+        ]
+      }
+    ];
+
+    const BOARDING_STEPS = [
+      {
+        step: 1,
+        shortId: 'Pra-Jalan',
+        shortEn: 'Pre-Trip',
+        titleId: '1. Pra-Perjalanan: Cek Koridor dan Saldo Kartu',
+        titleEn: '1. Pre-Trip: Check Corridor and Card Balance',
+        descId: 'Pastikan koridor Bis Kita sesuai halte tujuanmu. Siapkan kartu uang elektronik (e-Money, Flazz, TapCash, Brizzi) atau aplikasi QRIS Tap dengan saldo cukup sebelum berangkat ke halte.',
+        descEn: 'Verify your Bis Kita corridor matches your destination shelter. Prepare your transit smartcard (e-Money, Flazz, TapCash, Brizzi) or QRIS Tap app with sufficient balance before heading out.',
+        tipId: 'Tip Komuter: Simpan kartu di saku luar atau dalam NFC E-Money Bus Plushie agar siap tap dalam 1 detik.',
+        tipEn: 'Commuter Tip: Keep your card in an outer pocket or inside the NFC E-Money Bus Plushie for a 1-second tap.',
+        hasMerchUpsell: false
+      },
+      {
+        step: 2,
+        shortId: 'Di Halte',
+        shortEn: 'At Shelter',
+        titleId: '2. Di Halte: Antre Tertib dan Dahulukan Prioritas',
+        titleEn: '2. At Shelter: Queue Orderly and Prioritize Seating',
+        descId: 'Tunggu armada Bis Kita di area halte resmi. Berdirilah di belakang garis aman kuning dan berikan jalur utama kepada lansia, ibu hamil, penyandang disabilitas, serta penumpang membawa balita.',
+        descEn: 'Wait inside the official Bis Kita shelter zone. Stand behind the yellow safety line and yield boarding priority to seniors, pregnant women, passengers with disabilities, and parents with toddlers.',
+        tipId: 'Tip Komuter: Biarkan penumpang di dalam bus turun terlebih dahulu sebelum Anda naik.',
+        tipEn: 'Commuter Tip: Allow alighting passengers to exit completely before boarding.',
+        hasMerchUpsell: false
+      },
+      {
+        step: 3,
+        shortId: 'Tap-On-Bus',
+        shortEn: 'Tap-On-Bus',
+        titleId: '3. Tap-On-Bus: Tempel Kartu atau QRIS Tap',
+        titleEn: '3. Tap-On-Bus: Tap Smartcard or QRIS Tap',
+        descId: 'Begitu naik melalui pintu depan, tempelkan kartu uang elektronik atau ponsel berfitur QRIS Tap pada perangkat validator (Tap-On-Bus) hingga terdengar bunyi "Beep" dan lampu hijau menyala.',
+        descEn: 'Upon boarding through the front door, tap your smartcard or QRIS Tap phone on the onboard validator until you hear a confirmation beep and see the green light.',
+        tipId: '1 Kartu untuk 1 Penumpang. Pastikan lampu hijau menyala sebelum melangkah ke kabin.',
+        tipEn: '1 Card per Passenger. Ensure the green indicator lights up before moving into the cabin.',
+        hasMerchUpsell: true
+      },
+      {
+        step: 4,
+        shortId: 'Perjalanan',
+        shortEn: 'Onboard',
+        titleId: '4. Selama Perjalanan: Pegangan dan Kursi Prioritas',
+        titleEn: '4. During Ride: Use Handgrips and Respect Priority Seats',
+        descId: 'Duduklah dengan nyaman atau pegang handgrip (gantungan tangan) jika berdiri. Hindari duduk di kursi berwarna khusus (prioritas) apabila ada penumpang prioritas yang membutuhkan.',
+        descEn: 'Take a seat or hold onto overhead handgrips while standing. Vacate color-coded priority seats whenever priority passengers board.',
+        tipId: 'Perhatikan layar informasi dan pengumuman suara halte berikutnya di dalam kabin.',
+        tipEn: 'Watch the cabin display screen and listen for next-stop audio announcements.',
+        hasMerchUpsell: false
+      },
+      {
+        step: 5,
+        shortId: 'Turun Halte',
+        shortEn: 'Alighting',
+        titleId: '5. Turun di Halte Tujuan: Tekan Tombol Stop',
+        titleEn: '5. Exit at Destination: Press Stop Button Early',
+        descId: 'Tekan tombol merah "STOP" pada tiang kabin sekitar 50–100 meter sebelum halte tujuan. Tunggu bus berhenti sempurna, lalu keluar melalui pintu tengah atau belakang dengan tertib.',
+        descEn: 'Press the red "STOP" button on the cabin pole 50–100 meters before your shelter. Wait until the bus comes to a complete stop, then exit orderly through the rear or middle door.',
+        tipId: 'Periksa kembali barang bawaan Anda sebelum meninggalkan kursi.',
+        tipEn: 'Double-check your personal belongings before leaving your seat.',
+        hasMerchUpsell: false
+      }
+    ];
+
+    const DOS_DONTS_DATA = {
+      dosId: [
+        'Siapkan kartu e-Money, Flazz, TapCash, Brizzi atau QRIS Tap sebelum naik bus.',
+        'Antre dengan tertib di halte dan dahulukan penumpang turun.',
+        'Berikan kursi prioritas kepada lansia, ibu hamil, disabilitas, dan orang tua membawa anak.',
+        'Gunakan handgrip atau tiang pegangan saat posisi berdiri.',
+        'Tekan tombol STOP sebelum tiba di halte tujuan Anda.'
+      ],
+      dosEn: [
+        'Prepare your e-Money, Flazz, TapCash, Brizzi card or QRIS Tap before boarding.',
+        'Queue orderly at the shelter and let alighting passengers exit first.',
+        'Offer priority seats to seniors, pregnant women, disabled riders, and parents with toddlers.',
+        'Hold onto handgrips or stanchion poles whenever standing.',
+        'Press the STOP button ahead of your destination shelter.'
+      ],
+      dontsId: [
+        'Dilarang makan dan minum di dalam kabin Bis Kita demi kebersihan bersama.',
+        'Dilarang merokok, menggunakan vape, atau membawa bahan mudah terbakar.',
+        'Dilarang membuang sampah sembarangan di dalam bus maupun area halte.',
+        'Dilarang duduk di lantai bus atau menghalangi akses pintu keluar.',
+        'Dilarang memutar audio atau video dengan pengeras suara tanpa earphone.'
+      ],
+      dontsEn: [
+        'No eating or drinking inside the Bis Kita cabin to keep the fleet clean.',
+        'No smoking, vaping, or carrying flammable materials.',
+        'No littering inside the bus or at shelter premises.',
+        'Do not sit on the cabin floor or block exit doors.',
+        'Do not play loud audio or videos without earphones.'
+      ]
+    };
+
+    // =========================================================================
+    // === SECTION: BILINGUAL UI DICTIONARY (ID / EN)                        ===
+    // =========================================================================
+    const I18N = {
+      id: {
+        openingStatus: 'Layanan Beroperasi • 05:00 – 21:00 WIB',
+        officialSlogan: 'Bus Inovatif, Solusi Transportasi Perkotaan Terintegrasi dan Andal',
+        openingDesc: 'Satu platform untuk cek koridor halte, panduan naik dan turun bus, hingga belanja merchandise resmi komuter Bis Kita dalam hitungan detik.',
+        openingSearchPlaceholder: 'Mau turun di halte mana hari ini?',
+        openingSearchBtn: 'Cari Rute',
+        openingCtaMerch: 'Belanja Official Merch',
+        openingCtaRoute: 'Lihat Semua Koridor',
+        openingCtaFlow: 'Panduan Naik dan Turun',
+        statCorridors: 'Rute Terintegrasi',
+        statFare: 'Tarif Non-Tunai',
+        statHeadway: 'Waktu Tunggu',
+        tagline: 'Bus Inovatif, Solusi Transportasi Perkotaan Terintegrasi dan Andal',
+        navRoutes: 'Rute dan Koridor',
+        navFlow: 'Alur Naik dan Turun',
+        navMerch: 'Official Merch',
+        cartBtn: 'Keranjang',
+        sec1Badge: 'Eksplorasi Rute dan Halte',
+        sec1Title: 'Koridor dan Jadwal Bis Kita',
+        searchPlaceholder: 'Cari halte, stasiun, atau landmark...',
+        fareBadge: 'Tarif dan Pembayaran',
+        fareDesc: 'Pembayaran non-tunai 100%. Siapkan kartu uang elektronik dengan saldo minimal Rp 10.000 atau gunakan QRIS Tap di perangkat Tap-On-Bus.',
+        sec2Badge: 'Panduan Penumpang',
+        sec2Title: 'Alur Naik dan Turun Bis Kita (5 Langkah)',
+        tab5Steps: '5 Langkah Perjalanan',
+        tabDosDonts: 'Etika dan Aturan',
+        prevBtn: 'Sebelumnya',
+        nextBtn: 'Langkah Berikutnya',
+        dosTitle: 'Wajib Dilakukan',
+        dontsTitle: 'Hindari Saat di Bus',
+        sec3Badge: 'OFFICIAL MERCHANDISE KOMUTER',
+        sec3Title: 'Merchandise Resmi Komuter Bis Kita',
+        sec3Subtitle: 'Klik tombol Tambah Foto pada masing-masing produk di bawah untuk menampilkan foto produk secara langsung.',
+        addToCart: '+ Keranjang',
+        quickView: 'Detail Produk',
+        summaryBarTitle: 'Ringkasan Perjalanan dan Pesanan Merch',
+        summaryBarDesc: 'Simpan atau cetak kartu panduan rute koridor pilihanmu beserta ringkasan keranjang belanja.',
+        viewSummaryBtn: 'Lihat dan Cetak Ringkasan',
+        mNavRoute: 'Rute',
+        mNavFlow: 'Alur Naik',
+        mNavMerch: 'Merch',
+        mNavCart: 'Keranjang',
+        cartDrawerTitle: 'Keranjang Bis Kita Merch',
+        cartDrawerSub: 'Ambil di Halte Utama atau Kirim Kurir'
+      },
+      en: {
+        openingStatus: 'Service Active • 05:00 – 21:00 WIB',
+        officialSlogan: 'Innovative Bus, Integrated and Reliable Urban Transportation Solution',
+        openingDesc: 'One platform to explore bus corridors, learn the boarding guide, and shop official Bis Kita commuter merchandise in seconds.',
+        openingSearchPlaceholder: 'Which shelter are you heading to today?',
+        openingSearchBtn: 'Find Route',
+        openingCtaMerch: 'Shop Official Merch',
+        openingCtaRoute: 'Explore All Corridors',
+        openingCtaFlow: 'Boarding and Alighting Guide',
+        statCorridors: 'Integrated Lines',
+        statFare: 'Cashless Fare',
+        statHeadway: 'Avg Headway',
+        tagline: 'Innovative Bus, Integrated and Reliable Urban Transportation Solution',
+        navRoutes: 'Routes and Corridors',
+        navFlow: 'Boarding Flow',
+        navMerch: 'Official Merch',
+        cartBtn: 'Cart',
+        sec1Badge: 'Route and Shelter Explorer',
+        sec1Title: 'Bis Kita Corridors and Schedules',
+        searchPlaceholder: 'Search shelter, station, or landmark...',
+        fareBadge: 'Fare and Payment',
+        fareDesc: '100% cashless transit. Prepare your e-money card with at least Rp 10,000 balance or tap via QRIS Tap on the onboard validator.',
+        sec2Badge: 'Passenger Guide',
+        sec2Title: 'Bis Kita Boarding Flow (5 Steps)',
+        tab5Steps: '5-Step Journey',
+        tabDosDonts: 'Etiquette and Rules',
+        prevBtn: 'Previous',
+        nextBtn: 'Next Step',
+        dosTitle: 'Recommended',
+        dontsTitle: 'Avoid Onboard',
+        sec3Badge: 'OFFICIAL COMMUTER MERCHANDISE',
+        sec3Title: 'Official Commuter Merchandise',
+        sec3Subtitle: 'Click the Add Photo button on each product below to display your product photo directly.',
+        addToCart: '+ Add to Cart',
+        quickView: 'Quick View',
+        summaryBarTitle: 'Route and Merchandise Order Summary',
+        summaryBarDesc: 'Save or print your selected corridor guide card alongside your shopping cart receipt.',
+        viewSummaryBtn: 'View and Print Summary',
+        mNavRoute: 'Routes',
+        mNavFlow: 'Boarding',
+        mNavMerch: 'Merch',
+        mNavCart: 'Cart',
+        cartDrawerTitle: 'Bis Kita Merch Cart',
+        cartDrawerSub: 'Main Shelter Pickup or Courier Delivery'
+      }
+    };
+
+    // =========================================================================
+    // === SECTION: APPLICATION STATE                                        ===
+    // =========================================================================
+    let state = {
+      lang: 'id',
+      activeSection: 'merch',
+      selectedCorridorId: 'K1',
+      selectedStopId: 'k1-s1',
+      searchQuery: '',
+      currentStep: 1,
+      flowMode: 'steps',
+      selectedVariants: {
+        'merch-windbreaker': 'M',
+        'merch-plushie': 'Kuning-Biru Klasik',
+        'merch-umbrella': 'Cobalt Blue'
+      },
+      localPhotoOverrides: {
+        hero: null,
+        'merch-windbreaker': null,
+        'merch-plushie': null,
+        'merch-umbrella': null
+      },
+      cart: [],
+      fulfillmentMethod: 'pickup',
+      pickupHub: 'Halte Stasiun Kereta Kota',
+      buyerName: '',
+      paymentMethod: 'QRIS Bis Kita',
+      completedOrder: null
+    };
+
+    // =========================================================================
+    // === SECTION: CURRENCY & HELPER UTILITIES                              ===
+    // =========================================================================
+    function formatIDR(amount) {
+      return 'Rp' + amount.toLocaleString('id-ID');
+    }
+
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 2800);
+    }
+
+    // Inline SVG Fallbacks for Hero & 3 Merchandise Items (Zero External URLs)
+    function getFallbackSVG(type) {
+      if (type === 'hero') {
+        return `
+          <svg viewBox="0 0 480 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EFF6FF"/>
+                <stop offset="100%" stop-color="#FEF9C3"/>
+              </linearGradient>
+            </defs>
+            <rect width="480" height="280" fill="url(#skyGrad)"/>
+            <rect x="30" y="90" width="45" height="120" rx="6" fill="#DBEAFE"/>
+            <rect x="85" y="65" width="55" height="145" rx="6" fill="#BFDBFE"/>
+            <rect x="350" y="75" width="50" height="135" rx="6" fill="#DBEAFE"/>
+            <rect x="410" y="100" width="42" height="110" rx="6" fill="#BFDBFE"/>
+            <rect x="0" y="205" width="480" height="75" fill="#1E293B"/>
+            <line x1="20" y1="242" x2="80" y2="242" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/>
+            <line x1="120" y1="242" x2="180" y2="242" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/>
+            <line x1="220" y1="242" x2="280" y2="242" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/>
+            <line x1="320" y1="242" x2="380" y2="242" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/>
+            <g transform="translate(85, 112)">
+              <rect x="0" y="0" width="295" height="96" rx="18" fill="#0B4F9F" stroke="#1D4ED8" stroke-width="3"/>
+              <path d="M0 62 H295 V80 C295 89 288 96 279 96 H16 C7 96 0 89 0 80 Z" fill="#FDE047"/>
+              <rect x="18" y="16" width="52" height="36" rx="7" fill="#E0F2FE"/>
+              <rect x="80" y="16" width="58" height="36" rx="7" fill="#E0F2FE"/>
+              <rect x="148" y="16" width="58" height="36" rx="7" fill="#E0F2FE"/>
+              <rect x="218" y="16" width="62" height="42" rx="9" fill="#BAE6FD"/>
+              <circle cx="62" cy="96" r="18" fill="#0F172A" stroke="#CBD5E1" stroke-width="3"/>
+              <circle cx="62" cy="96" r="7" fill="#FDE047"/>
+              <circle cx="232" cy="96" r="18" fill="#0F172A" stroke="#CBD5E1" stroke-width="3"/>
+              <circle cx="232" cy="96" r="7" fill="#FDE047"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      if (type === 'jacket') {
+        return `
+          <svg viewBox="0 0 320 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="240" fill="#EFF6FF"/>
+            <path d="M115 44 L142 36 H178 L205 44 L248 76 L232 108 L204 92 V196 H116 V92 L88 108 L72 76 Z" fill="#0B4F9F" stroke="#1E3A8A" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M116 125 H204 V134 H116 Z" fill="#FDE047"/>
+            <path d="M84 92 L106 80 L110 88 L88 100 Z" fill="#FDE047"/>
+            <path d="M236 92 L214 80 L210 88 L232 100 Z" fill="#FDE047"/>
+            <line x1="160" y1="38" x2="160" y2="196" stroke="#38BDF8" stroke-width="2.5"/>
+            <rect x="144" y="34" width="32" height="12" rx="4" fill="#FDE047"/>
+          </svg>
+        `;
+      }
+
+      if (type === 'plushie') {
+        return `
+          <svg viewBox="0 0 320 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="240" fill="#FEFCE8"/>
+            <circle cx="160" cy="36" r="10" fill="none" stroke="#94A3B8" stroke-width="3"/>
+            <line x1="160" y1="46" x2="160" y2="62" stroke="#0B4F9F" stroke-width="3"/>
+            <rect x="85" y="62" width="150" height="96" rx="26" fill="#0B4F9F" stroke="#1D4ED8" stroke-width="3"/>
+            <path d="M85 120 H235 V134 C235 147 224 158 211 158 H109 C96 158 85 147 85 134 Z" fill="#FDE047"/>
+            <rect x="105" y="78" width="110" height="36" rx="12" fill="#E0F2FE"/>
+            <circle cx="136" cy="96" r="5.5" fill="#0F172A"/>
+            <circle cx="184" cy="96" r="5.5" fill="#0F172A"/>
+            <path d="M151 101 Q160 109 169 101" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="122" cy="103" r="5" fill="#FDA4AF" opacity="0.7"/>
+            <circle cx="198" cy="103" r="5" fill="#FDA4AF" opacity="0.7"/>
+            <rect x="115" y="164" width="90" height="34" rx="7" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="160" y="185" fill="#0B4F9F" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">NFC CARD SLOT</text>
+          </svg>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 320 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="240" fill="#EFF6FF"/>
+          <path d="M72 118 C72 64 248 64 248 118 Q218 108 190 118 Q160 108 130 118 Q100 108 72 118 Z" fill="#0B4F9F" stroke="#1D4ED8" stroke-width="2.5"/>
+          <path d="M112 113 C122 76 198 76 208 113" fill="none" stroke="#FDE047" stroke-width="3" stroke-dasharray="6 4"/>
+          <line x1="160" y1="62" x2="160" y2="184" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M160 184 C160 198 142 198 142 186" fill="none" stroke="#FDE047" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // === SECTION: HERO PHOTO SLOT & OPENING SEARCH                         ===
+    // =========================================================================
+    function renderHeroMedia() {
+      const container = document.getElementById('openingHeroFrame');
+      if (!container) return;
+      const heroCfg = SITE_MEDIA.heroBanner;
+      const activeSrc = state.localPhotoOverrides.hero || heroCfg.photoPath;
+      const altText = state.lang === 'id' ? heroCfg.altId : heroCfg.altEn;
+
+      container.innerHTML = `
+        <img
+          src="${activeSrc}"
+          alt="${altText}"
+          class="w-full h-full object-cover"
+          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+        />
+        <div class="hidden w-full h-full relative">
+          ${getFallbackSVG('hero')}
+        </div>
+      `;
+    }
+
+    function triggerOpeningSearch() {
+      const openingInput = document.getElementById('openingSearchInput');
+      const mainSearchInput = document.getElementById('stopSearchInput');
+      const query = openingInput ? openingInput.value.trim() : '';
+
+      if (mainSearchInput) {
+        mainSearchInput.value = query;
+      }
+      handleStopSearch(query);
+      navigateTo('rute');
+    }
+
+    // =========================================================================
+    // === SECTION: NAVIGATION & LANGUAGE TOGGLE                             ===
+    // =========================================================================
+    function navigateTo(sectionKey) {
+      state.activeSection = sectionKey;
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const isMatch = btn.dataset.nav === sectionKey;
+        btn.className = isMatch
+          ? 'nav-pill px-3.5 py-1 rounded-full text-xs font-semibold transition-all bg-transit-blue text-white shadow-xs flex items-center gap-1.5'
+          : 'nav-pill px-3.5 py-1 rounded-full text-xs font-semibold text-slate-600 hover:text-transit-blue transition-all';
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isMatch = btn.dataset.mobileNav === sectionKey;
+        btn.className = isMatch
+          ? 'mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl bg-softyellow-warm text-transit-blue font-bold'
+          : 'mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 font-semibold';
+      });
+
+      const targetMap = {
+        merch: 'section-merch',
+        rute: 'section-rute',
+        alur: 'section-alur'
+      };
+      const targetEl = document.getElementById(targetMap[sectionKey]);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'id' ? 'en' : 'id';
+      document.getElementById('langBadge').textContent = state.lang.toUpperCase();
+      applyTranslations();
+      renderAll();
+      showToast(state.lang === 'id' ? 'Bahasa diubah ke Bahasa Indonesia' : 'Language switched to English');
+    }
+
+    function applyTranslations() {
+      const dict = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      const searchInput = document.getElementById('stopSearchInput');
+      if (searchInput) {
+        searchInput.placeholder = dict.searchPlaceholder;
+      }
+      const openingSearch = document.getElementById('openingSearchInput');
+      if (openingSearch) {
+        openingSearch.placeholder = dict.openingSearchPlaceholder;
+      }
+    }
+
+    // =========================================================================
+    // === SECTION: INTERACTIVE ROUTE & CORRIDOR EXPLORER                    ===
+    // =========================================================================
+    function renderCorridorExplorer() {
+      const tabsContainer = document.getElementById('corridorTabsContainer');
+      const headerBanner = document.getElementById('corridorHeaderBanner');
+      const timelineContainer = document.getElementById('stopsTimelineContainer');
+
+      tabsContainer.innerHTML = CORRIDORS_DATA.map(corridor => {
+        const isActive = corridor.id === state.selectedCorridorId;
+        return `
+          <button
+            onclick="selectCorridor('${corridor.id}')"
+            class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 border ${
+              isActive
+                ? 'bg-transit-blue text-white border-transit-blue shadow-xs'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-softyellow-cream hover:border-softyellow-gold'
+            }"
+          >
+            <span class="w-2 h-2 rounded-full ${isActive ? 'bg-softyellow-gold' : 'bg-transit-sky'}"></span>
+            <span>${corridor.code}</span>
+          </button>
+        `;
+      }).join('');
+
+      const activeCorridor = CORRIDORS_DATA.find(c => c.id === state.selectedCorridorId) || CORRIDORS_DATA[0];
+      const corridorName = state.lang === 'id' ? activeCorridor.nameId : activeCorridor.nameEn;
+      const headwayText = state.lang === 'id' ? activeCorridor.headwayId : activeCorridor.headwayEn;
+
+      headerBanner.innerHTML = `
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-transit-blue text-softyellow-gold font-display font-bold text-[10px]">${activeCorridor.code}</span>
+            <span class="text-[11px] font-semibold text-softyellow-amber">${activeCorridor.hours}</span>
+          </div>
+          <h3 class="font-display font-bold text-xs sm:text-sm text-slate-900 mt-1">${corridorName}</h3>
+        </div>
+        <div class="px-2.5 py-1 rounded-full bg-white border border-softyellow-gold text-[11px] font-bold text-transit-blue">
+          ${headwayText}
+        </div>
+      `;
+
+      const q = state.searchQuery.trim().toLowerCase();
+      let stopsToRender = [];
+
+      if (q.length > 0) {
+        CORRIDORS_DATA.forEach(c => {
+          c.stops.forEach(s => {
+            const matchText = `${s.name} ${s.area} ${s.landmarkId} ${s.landmarkEn} ${c.code}`.toLowerCase();
+            if (matchText.includes(q)) {
+              stopsToRender.push({ ...s, corridorCode: c.code, corridorId: c.id });
+            }
+          });
+        });
+      } else {
+        stopsToRender = activeCorridor.stops.map(s => ({ ...s, corridorCode: activeCorridor.code, corridorId: activeCorridor.id }));
+      }
+
+      if (stopsToRender.length === 0) {
+        timelineContainer.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-xl bg-slate-50 border border-dashed border-slate-200">
+            <p class="text-xs font-bold text-slate-700">${state.lang === 'id' ? 'Halte tidak ditemukan' : 'No matching shelter found'}</p>
+            <p class="text-[11px] text-slate-500 mt-1">${state.lang === 'id' ? 'Coba kata kunci lain seperti Stasiun, Bubulak, atau Baranangsiang.' : 'Try keywords like Stasiun, Bubulak, or Baranangsiang.'}</p>
+          </div>
+        `;
+      } else {
+        timelineContainer.innerHTML = stopsToRender.map((stop, idx) => {
+          const isSelected = stop.id === state.selectedStopId;
+          const isLast = idx === stopsToRender.length - 1;
+          const landmark = state.lang === 'id' ? stop.landmarkId : stop.landmarkEn;
+
+          return `
+            <div onclick="selectStop('${stop.corridorId}', '${stop.id}')" class="group relative flex items-stretch gap-3 cursor-pointer">
+              <div class="flex flex-col items-center w-6 shrink-0">
+                <div class="w-4 h-4 rounded-full mt-3 z-10 flex items-center justify-center transition-transform group-hover:scale-110 ${
+                  isSelected
+                    ? 'bg-softyellow-gold ring-4 ring-transit-blue'
+                    : stop.isHub
+                      ? 'bg-transit-blue ring-2 ring-softyellow-gold'
+                      : 'bg-white border-2 border-transit-blue'
+                }">
+                  ${stop.isHub ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}
+                </div>
+                ${!isLast ? '<div class="w-0.5 flex-1 bg-transit-blue/25 my-0.5"></div>' : ''}
+              </div>
+
+              <div class="flex-1 mb-2 p-3 rounded-xl border transition-all ${
+                isSelected
+                  ? 'bg-softyellow-cream border-softyellow-gold shadow-xs'
+                  : 'bg-slate-50/70 border-slate-100 hover:bg-white hover:border-slate-200'
+              }">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="font-display font-bold text-xs text-slate-900">${stop.name}</span>
+                      ${stop.isHub ? `<span class="px-1.5 py-0.5 rounded-full bg-transit-blue text-softyellow-gold text-[9px] font-bold">HUB TRANSIT</span>` : ''}
+                      ${q.length > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-softyellow-butter text-softyellow-amber text-[9px] font-bold">${stop.corridorCode}</span>` : ''}
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-0.5">${stop.area} • ${landmark}</p>
+                  </div>
+                  <span class="text-[11px] font-bold text-transit-blue shrink-0">›</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderStopInspector();
+    }
+
+    function selectCorridor(corridorId) {
+      state.selectedCorridorId = corridorId;
+      state.searchQuery = '';
+      document.getElementById('stopSearchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      const corridor = CORRIDORS_DATA.find(c => c.id === corridorId);
+      if (corridor && corridor.stops.length > 0) {
+        state.selectedStopId = corridor.stops[0].id;
+      }
+      renderCorridorExplorer();
+    }
+
+    function selectStop(corridorId, stopId) {
+      state.selectedCorridorId = corridorId;
+      state.selectedStopId = stopId;
+      renderCorridorExplorer();
+    }
+
+    function handleStopSearch(value) {
+      state.searchQuery = value;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (value.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderCorridorExplorer();
+    }
+
+    function clearStopSearch() {
+      state.searchQuery = '';
+      document.getElementById('stopSearchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderCorridorExplorer();
+    }
+
+    function renderStopInspector() {
+      const card = document.getElementById('stopDetailCard');
+      let foundStop = null;
+      let foundCorridor = null;
+
+      CORRIDORS_DATA.forEach(c => {
+        c.stops.forEach(s => {
+          if (s.id === state.selectedStopId) {
+            foundStop = s;
+            foundCorridor = c;
+          }
+        });
+      });
+
+      if (!foundStop) {
+        foundCorridor = CORRIDORS_DATA[0];
+        foundStop = foundCorridor.stops[0];
+      }
+
+      const facilities = state.lang === 'id' ? foundStop.facilitiesId : foundStop.facilitiesEn;
+      const landmark = state.lang === 'id' ? foundStop.landmarkId : foundStop.landmarkEn;
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="px-2 py-0.5 rounded-full bg-transit-light text-transit-blue text-[10px] font-bold">
+            ${foundCorridor.code} • ${state.lang === 'id' ? 'Detail Halte' : 'Shelter Details'}
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
+            ${state.lang === 'id' ? 'Ramah Disabilitas' : 'Accessible'}
+          </span>
+        </div>
+
+        <h3 class="font-display font-extrabold text-sm sm:text-base text-slate-900">${foundStop.name}</h3>
+        <p class="text-[11px] text-slate-500 mt-0.5">${foundStop.area} — ${landmark}</p>
+
+        <div class="mt-3.5 pt-3.5 border-t border-slate-100 space-y-2.5">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              ${state.lang === 'id' ? 'Fasilitas Halte' : 'Shelter Facilities'}
+            </span>
+            <p class="text-[11px] text-slate-700 mt-0.5 leading-relaxed">${facilities}</p>
+          </div>
+
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              ${state.lang === 'id' ? 'Integrasi Rute Lanjutan' : 'Connecting Transit'}
+            </span>
+            <div class="flex flex-wrap gap-1 mt-1">
+              ${foundStop.connections.map(conn => `
+                <span class="px-2 py-0.5 rounded-full bg-softyellow-warm text-softyellow-amber border border-softyellow-gold text-[10px] font-bold">
+                  ${conn}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // === SECTION: VISUAL PASSENGER BOARDING FLOW (5 STEPS + ETIKA)         ===
+    // =========================================================================
+    function renderBoardingFlow() {
+      const stepsRow = document.getElementById('stepperButtonsRow');
+      const activeContent = document.getElementById('activeStepContent');
+      const prevBtn = document.getElementById('prevStepBtn');
+      const nextBtn = document.getElementById('nextStepBtn');
+      const counterLabel = document.getElementById('stepCounterLabel');
+
+      stepsRow.innerHTML = BOARDING_STEPS.map(item => {
+        const isCurrent = item.step === state.currentStep;
+        const isDone = item.step < state.currentStep;
+        const label = state.lang === 'id' ? item.shortId : item.shortEn;
+
+        return `
+          <button
+            onclick="setStep(${item.step})"
+            class="flex flex-col items-center p-2 rounded-xl border text-center transition-all ${
+              isCurrent
+                ? 'bg-softyellow-warm border-softyellow-gold shadow-xs scale-[1.01]'
+                : isDone
+                  ? 'bg-transit-light/70 border-blue-200 text-transit-blue'
+                  : 'bg-slate-50 border-slate-100 text-slate-500 hover:bg-white'
+            }"
+          >
+            <span class="w-5 h-5 rounded-full text-[10px] font-extrabold flex items-center justify-center mb-1 ${
+              isCurrent
+                ? 'bg-transit-blue text-softyellow-gold'
+                : isDone
+                  ? 'bg-transit-blue text-white'
+                  : 'bg-slate-200 text-slate-600'
+            }">
+              ${isDone ? '✓' : item.step}
+            </span>
+            <span class="text-[10px] font-bold leading-tight line-clamp-1">${label}</span>
+          </button>
+        `;
+      }).join('');
+
+      const activeStepObj = BOARDING_STEPS.find(s => s.step === state.currentStep) || BOARDING_STEPS[0];
+      const title = state.lang === 'id' ? activeStepObj.titleId : activeStepObj.titleEn;
+      const desc = state.lang === 'id' ? activeStepObj.descId : activeStepObj.descEn;
+      const tip = state.lang === 'id' ? activeStepObj.tipId : activeStepObj.tipEn;
+
+      const plushieUpsellHTML = activeStepObj.hasMerchUpsell ? `
+        <div class="mt-3.5 p-3 rounded-xl bg-white border border-softyellow-gold flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-xs">
+          <div class="flex items-start gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-softyellow-butter text-transit-blue flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-[9px] font-extrabold uppercase tracking-wider text-softyellow-amber">
+                ${state.lang === 'id' ? 'Rekomendasi Tap-On-Bus' : 'Tap-On-Bus Companion'}
+              </span>
+              <h4 class="font-display font-bold text-xs text-transit-blue">
+                NFC E-Money Bus Plushie — Rp95.000
+              </h4>
+              <p class="text-[11px] text-slate-600">
+                ${state.lang === 'id'
+                  ? 'Simpan kartu e-Money di dalam boneka Bis Kita, tinggal tempel ke mesin tanpa buka dompet!'
+                  : 'Keep your smartcard inside the Bis Kita plushie and tap directly without opening your wallet!'}
+              </p>
+            </div>
+          </div>
+          <button
+            onclick="addToCart('merch-plushie')"
+            class="shrink-0 px-3 py-1.5 rounded-full bg-transit-blue hover:bg-transit-royal text-white text-[11px] font-bold transition-all"
+          >
+            ${state.lang === 'id' ? '+ Tambah Plushie ke Keranjang' : '+ Add Plushie to Cart'}
+          </button>
+        </div>
+      ` : '';
+
+      activeContent.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-transit-blue text-softyellow-gold font-display font-extrabold text-sm flex items-center justify-center shrink-0">
+            0${activeStepObj.step}
+          </div>
+          <div class="flex-1">
+            <h3 class="font-display font-extrabold text-sm sm:text-base text-slate-900">${title}</h3>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">${desc}</p>
+            <div class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-softyellow-warm text-softyellow-amber text-[11px] font-semibold">
+              <span>${tip}</span>
+            </div>
+            ${plushieUpsellHTML}
+          </div>
+        </div>
+      `;
+
+      prevBtn.disabled = state.currentStep === 1;
+      nextBtn.disabled = state.currentStep === BOARDING_STEPS.length;
+      counterLabel.textContent = state.lang === 'id'
+        ? `Langkah ${state.currentStep} dari ${BOARDING_STEPS.length}`
+        : `Step ${state.currentStep} of ${BOARDING_STEPS.length}`;
+
+      const dosList = document.getElementById('dosList');
+      const dontsList = document.getElementById('dontsList');
+      const dosArr = state.lang === 'id' ? DOS_DONTS_DATA.dosId : DOS_DONTS_DATA.dosEn;
+      const dontsArr = state.lang === 'id' ? DOS_DONTS_DATA.dontsId : DOS_DONTS_DATA.dontsEn;
+
+      dosList.innerHTML = dosArr.map(txt => `
+        <li class="flex items-start gap-2">
+          <span class="w-4 h-4 rounded-full bg-transit-light text-transit-blue text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+          <span>${txt}</span>
+        </li>
+      `).join('');
+
+      dontsList.innerHTML = dontsArr.map(txt => `
+        <li class="flex items-start gap-2">
+          <span class="w-4 h-4 rounded-full bg-softyellow-butter text-softyellow-amber text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">✕</span>
+          <span>${txt}</span>
+        </li>
+      `).join('');
+    }
+
+    function setStep(stepNum) {
+      state.currentStep = stepNum;
+      renderBoardingFlow();
+    }
+
+    function changeStep(delta) {
+      const next = state.currentStep + delta;
+      if (next >= 1 && next <= BOARDING_STEPS.length) {
+        state.currentStep = next;
+        renderBoardingFlow();
+      }
+    }
+
+    function toggleFlowMode(mode) {
+      state.flowMode = mode;
+      const stepsView = document.getElementById('flowStepsView');
+      const dosView = document.getElementById('flowDosView');
+      const stepsBtn = document.getElementById('modeStepsBtn');
+      const dosBtn = document.getElementById('modeDosBtn');
+
+      if (mode === 'steps') {
+        stepsView.classList.remove('hidden');
+        dosView.classList.add('hidden');
+        stepsBtn.className = 'px-3.5 py-1 rounded-full text-[11px] font-bold bg-transit-blue text-white transition-all';
+        dosBtn.className = 'px-3.5 py-1 rounded-full text-[11px] font-bold text-slate-600 hover:text-transit-blue transition-all';
+      } else {
+        stepsView.classList.add('hidden');
+        dosView.classList.remove('hidden');
+        dosBtn.className = 'px-3.5 py-1 rounded-full text-[11px] font-bold bg-transit-blue text-white transition-all';
+        stepsBtn.className = 'px-3.5 py-1 rounded-full text-[11px] font-bold text-slate-600 hover:text-transit-blue transition-all';
+      }
+    }
+
+    // =========================================================================
+    // === SECTION: OFFICIAL MERCHANDISE STOREFRONT (3-COL & PHOTO SLOTS)    ===
+    // =========================================================================
+    function renderMerchandiseGrid() {
+      const grid = document.getElementById('merchGridContainer');
+      const dict = I18N[state.lang];
+
+      grid.innerHTML = MERCHANDISE_ITEMS.map((item) => {
+        const name = state.lang === 'id' ? item.nameId : item.nameEn;
+        const badge = state.lang === 'id' ? item.badgeId : item.badgeEn;
+        const shortDesc = state.lang === 'id' ? item.shortDescId : item.shortDescEn;
+        const variantLabel = state.lang === 'id' ? item.variantLabelId : item.variantLabelEn;
+        const activeVariant = state.selectedVariants[item.id] || item.variants[0];
+        const hasCustomPhoto = Boolean(state.localPhotoOverrides[item.id]);
+        const activeSrc = state.localPhotoOverrides[item.id] || item.photoPath;
+        const fitClass = item.photoFit || 'object-cover';
+
+        return `
+          <article class="group bg-white rounded-[20px] border border-slate-200/90 hover:border-softyellow-gold shadow-gojek hover:shadow-gojek-lg transition-all flex flex-col overflow-hidden">
+            <!-- Interactive Photo Slot Frame (aspect-[4/3]) -->
+            <div class="relative aspect-[4/3] bg-softyellow-cream/70 ${hasCustomPhoto ? 'border-b border-slate-100' : 'border-b-2 border-dashed border-softyellow-gold'} overflow-hidden">
+              <img
+                src="${activeSrc}"
+                alt="${name}"
+                class="w-full h-full ${fitClass} group-hover:scale-105 transition-transform duration-300"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <!-- Built-in SVG Fallback + Interactive Upload Dropzone -->
+              <div onclick="document.getElementById('fileInput-${item.id}').click()" title="Klik untuk menambahkan foto produk" class="hidden w-full h-full relative cursor-pointer">
+                ${getFallbackSVG(item.svgType)}
+                <div class="absolute inset-x-0 bottom-8 flex justify-center pointer-events-none">
+                  <span class="px-2.5 py-1 rounded-full bg-white/95 border border-dashed border-transit-blue text-transit-blue text-[10px] font-bold shadow-xs">
+                    + ${state.lang === 'id' ? 'Tambah Foto Produk' : 'Add Product Photo'}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Soft Yellow Utility Badge -->
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-softyellow-gold text-slate-900 text-[10px] font-extrabold shadow-xs">
+                ${badge}
+              </span>
+
+              <!-- Add Photo Button (Shown only before photo is uploaded) -->
+              ${!hasCustomPhoto ? `
+                <div class="absolute bottom-2 inset-x-2 flex items-center justify-center">
+                  <label class="w-full cursor-pointer flex items-center justify-center gap-1 px-2.5 py-1 rounded-lg bg-white/95 hover:bg-softyellow-warm text-[10px] font-bold text-transit-blue shadow-xs border border-slate-200/80 transition-colors">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+                    </svg>
+                    <span>${state.lang === 'id' ? 'Tambah Foto' : 'Add Photo'}</span>
+                    <input id="fileInput-${item.id}" type="file" accept="image/*" class="hidden" onchange="handleMerchPhotoUpload(event, '${item.id}')" />
+                  </label>
+                </div>
+              ` : `
+                <button
+                  type="button"
+                  onclick="resetMerchPhoto('${item.id}')"
+                  title="${state.lang === 'id' ? 'Hapus foto' : 'Remove photo'}"
+                  class="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-slate-900/60 hover:bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow-xs transition-colors"
+                >
+                  ✕
+                </button>
+              `}
+            </div>
+
+            <!-- Card Content -->
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-display font-bold text-sm text-slate-900 leading-snug">${name}</h3>
+                </div>
+                <p class="font-display font-extrabold text-base text-transit-blue mt-1">${formatIDR(item.price)}</p>
+                <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">${shortDesc}</p>
+              </div>
+
+              <!-- Variant Selector -->
+              <div class="space-y-2.5 pt-2.5 border-t border-slate-100">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">${variantLabel}</span>
+                  <div class="flex flex-wrap gap-1">
+                    ${item.variants.map(v => {
+                      const isSel = v === activeVariant;
+                      return `
+                        <button
+                          onclick="selectMerchVariant('${item.id}', '${v}')"
+                          class="px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-all ${
+                            isSel
+                              ? 'bg-softyellow-warm border-softyellow-gold text-softyellow-amber'
+                              : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-white'
+                          }"
+                        >
+                          ${v}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="grid grid-cols-5 gap-1.5 pt-0.5">
+                  <button
+                    onclick="openQuickView('${item.id}')"
+                    class="col-span-2 py-2 px-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-[11px] font-bold text-slate-700 transition-colors"
+                  >
+                    ${dict.quickView}
+                  </button>
+                  <button
+                    onclick="addToCart('${item.id}')"
+                    class="col-span-3 py-2 px-2.5 rounded-xl bg-transit-blue hover:bg-transit-royal text-white text-[11px] font-bold shadow-xs transition-all active:scale-95"
+                  >
+                    ${dict.addToCart}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function handleMerchPhotoUpload(event, itemId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        state.localPhotoOverrides[itemId] = e.target.result;
+        renderMerchandiseGrid();
+        showToast(state.lang === 'id' ? 'Foto produk berhasil ditambahkan!' : 'Product photo added!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetMerchPhoto(itemId) {
+      state.localPhotoOverrides[itemId] = null;
+      renderMerchandiseGrid();
+      showToast(state.lang === 'id' ? 'Slot foto dikembalikan ke tampilan awal.' : 'Photo slot reset to default.');
+    }
+
+    function selectMerchVariant(itemId, variant) {
+      state.selectedVariants[itemId] = variant;
+      renderMerchandiseGrid();
+    }
+
+    function openQuickView(itemId) {
+      const item = MERCHANDISE_ITEMS.find(m => m.id === itemId);
+      if (!item) return;
+
+      const modal = document.getElementById('quickViewModal');
+      const content = document.getElementById('quickViewContent');
+      const name = state.lang === 'id' ? item.nameId : item.nameEn;
+      const fullDesc = state.lang === 'id' ? item.fullDescId : item.fullDescEn;
+      const specs = state.lang === 'id' ? item.specsId : item.specsEn;
+      const activeSrc = state.localPhotoOverrides[item.id] || item.photoPath;
+      const fitClass = item.photoFit || 'object-cover';
+
+      content.innerHTML = `
+        <div class="relative aspect-[16/10] bg-softyellow-cream border-b border-softyellow-gold overflow-hidden">
+          <img src="${activeSrc}" alt="${name}" class="w-full h-full ${fitClass}" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <div class="hidden w-full h-full">${getFallbackSVG(item.svgType)}</div>
+          <button onclick="closeQuickView()" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-slate-900/75 text-white flex items-center justify-center text-xs font-bold hover:bg-slate-900">✕</button>
+        </div>
+        <div class="p-5 space-y-3.5">
+          <div>
+            <span class="px-2 py-0.5 rounded-full bg-softyellow-butter text-softyellow-amber text-[10px] font-bold">
+              ${state.lang === 'id' ? item.badgeId : item.badgeEn}
+            </span>
+            <h3 class="font-display font-extrabold text-base text-slate-900 mt-1.5">${name}</h3>
+            <p class="font-display font-extrabold text-lg text-transit-blue mt-0.5">${formatIDR(item.price)}</p>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${fullDesc}</p>
+          <div class="rounded-xl bg-slate-50 p-3 space-y-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              ${state.lang === 'id' ? 'Spesifikasi Produk' : 'Product Specifications'}
+            </span>
+            <ul class="space-y-1 text-[11px] text-slate-700">
+              ${specs.map(s => `<li class="flex items-center gap-2"><span class="text-transit-blue font-bold">•</span><span>${s}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button onclick="closeQuickView()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">
+              ${state.lang === 'id' ? 'Tutup' : 'Close'}
+            </button>
+            <button onclick="addToCart('${item.id}'); closeQuickView();" class="px-4 py-2 rounded-xl bg-transit-blue hover:bg-transit-royal text-white text-xs font-bold">
+              ${I18N[state.lang].addToCart} (${state.selectedVariants[item.id]})
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quickViewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // === SECTION: SLIDE-OVER SHOPPING CART & CHECKOUT RECEIPT              ===
+    // =========================================================================
+    function addToCart(itemId) {
+      const item = MERCHANDISE_ITEMS.find(m => m.id === itemId);
+      if (!item) return;
+
+      state.completedOrder = null;
+      const variant = state.selectedVariants[itemId] || item.variants[0];
+      const existingIndex = state.cart.findIndex(c => c.itemId === itemId && c.variant === variant);
+
+      if (existingIndex > -1) {
+        state.cart[existingIndex].qty += 1;
+      } else {
+        state.cart.push({
+          itemId: item.id,
+          nameId: item.nameId,
+          nameEn: item.nameEn,
+          variant: variant,
+          price: item.price,
+          qty: 1
+        });
+      }
+
+      updateCartBadges();
+      renderCartDrawer();
+      showToast(state.lang === 'id'
+        ? `${item.nameId} (${variant}) masuk keranjang!`
+        : `${item.nameEn} (${variant}) added to cart!`);
+    }
+
+    function updateCartQty(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      updateCartBadges();
+      renderCartDrawer();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      updateCartBadges();
+      renderCartDrawer();
+    }
+
+    function updateCartBadges() {
+      const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('headerCartCount').textContent = totalCount;
+      document.getElementById('mobileCartCount').textContent = totalCount;
+    }
+
+    function getCartTotals() {
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shippingFee = state.cart.length === 0 ? 0 : (state.fulfillmentMethod === 'courier' ? 15000 : 0);
+      const total = subtotal + shippingFee;
+      return { subtotal, shippingFee, total };
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartDrawerBackdrop');
+      if (open) {
+        renderCartDrawer();
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function setFulfillmentMethod(method) {
+      state.fulfillmentMethod = method;
+      renderCartDrawer();
+    }
+
+    function renderCartDrawer() {
+      const body = document.getElementById('cartDrawerBody');
+      const footer = document.getElementById('cartDrawerFooter');
+
+      if (state.completedOrder) {
+        const ord = state.completedOrder;
+        body.innerHTML = `
+          <div class="rounded-2xl bg-softyellow-cream border-2 border-softyellow-gold p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">
+                ${state.lang === 'id' ? 'PESANAN TERKONFIRMASI' : 'ORDER CONFIRMED'}
+              </span>
+              <span class="text-[11px] font-mono font-bold text-slate-600">#${ord.orderCode}</span>
+            </div>
+            <div>
+              <h4 class="font-display font-extrabold text-base text-transit-blue">
+                ${state.lang === 'id' ? 'Struk Pemesanan Bis Kita' : 'Bis Kita Order Receipt'}
+              </h4>
+              <p class="text-[11px] text-slate-600 mt-0.5">
+                ${state.lang === 'id' ? 'Pemesan:' : 'Customer:'} <strong>${ord.buyerName}</strong>
+              </p>
+            </div>
+
+            <div class="bg-white rounded-xl p-3 space-y-1.5 border border-slate-100 text-xs">
+              ${ord.items.map(i => `
+                <div class="flex justify-between">
+                  <span class="text-slate-700">${i.qty}x ${state.lang === 'id' ? i.nameId : i.nameEn} (${i.variant})</span>
+                  <span class="font-bold text-slate-900">${formatIDR(i.price * i.qty)}</span>
+                </div>
+              `).join('')}
+              <div class="border-t border-dashed border-slate-200 pt-1.5 flex justify-between text-[11px] text-slate-500">
+                <span>${ord.fulfillmentLabel}</span>
+                <span>${ord.shippingFee === 0 ? 'GRATIS' : formatIDR(ord.shippingFee)}</span>
+              </div>
+              <div class="border-t border-slate-200 pt-1.5 flex justify-between font-display font-extrabold text-sm text-transit-blue">
+                <span>TOTAL (${ord.paymentMethod})</span>
+                <span>${formatIDR(ord.total)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        footer.innerHTML = `
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="window.print()" class="py-2 px-3 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-50">
+              ${state.lang === 'id' ? 'Cetak Struk' : 'Print Receipt'}
+            </button>
+            <button onclick="resetAfterOrder()" class="py-2 px-3 rounded-xl bg-transit-blue text-white text-xs font-bold hover:bg-transit-royal">
+              ${state.lang === 'id' ? 'Belanja Lagi' : 'New Order'}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.cart.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-12 px-4 space-y-2.5">
+            <div class="w-12 h-12 rounded-2xl bg-softyellow-warm text-transit-blue flex items-center justify-center mx-auto">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 12H5L6 7zm3 0V5a3 3 0 016 0v2" />
+              </svg>
+            </div>
+            <h4 class="font-display font-bold text-sm text-slate-900">
+              ${state.lang === 'id' ? 'Keranjang Masih Kosong' : 'Your Cart is Empty'}
+            </h4>
+            <p class="text-[11px] text-slate-500 max-w-xs mx-auto">
+              ${state.lang === 'id'
+                ? 'Pilih jaket reflektif, plushie kartu e-Money, atau payung peta koridor Bis Kita untuk menemani perjalananmu.'
+                : 'Add a reflective windbreaker, NFC e-Money bus plushie, or corridor map umbrella to your commuter kit.'}
+            </p>
+            <button onclick="toggleCart(false); navigateTo('merch');" class="px-4 py-2 rounded-full bg-transit-blue text-white text-xs font-bold">
+              ${state.lang === 'id' ? 'Lihat Official Merch' : 'Browse Official Merch'}
+            </button>
+          </div>
+        `;
+        footer.innerHTML = '';
+        return;
+      }
+
+      const { subtotal, shippingFee, total } = getCartTotals();
+
+      body.innerHTML = `
+        <div class="space-y-2.5">
+          ${state.cart.map((item, idx) => `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2.5">
+              <div class="flex-1 min-w-0">
+                <h4 class="font-display font-bold text-xs text-slate-900 truncate">${state.lang === 'id' ? item.nameId : item.nameEn}</h4>
+                <span class="inline-block px-2 py-0.5 rounded-md bg-softyellow-warm text-softyellow-amber text-[10px] font-bold mt-0.5">${item.variant}</span>
+                <p class="text-xs font-extrabold text-transit-blue mt-1">${formatIDR(item.price * item.qty)}</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 font-bold text-xs text-slate-700 hover:bg-slate-100">−</button>
+                <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
+                <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-transit-blue text-white font-bold text-xs hover:bg-transit-royal">+</button>
+                <button onclick="removeCartItem(${idx})" class="ml-0.5 text-slate-400 hover:text-rose-600 text-xs font-bold px-1" title="Hapus">✕</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 space-y-2.5">
+          <h4 class="font-display font-bold text-xs text-slate-900 uppercase tracking-wider">
+            ${state.lang === 'id' ? 'Opsi Pengambilan dan Pembayaran' : 'Pickup and Payment Options'}
+          </h4>
+
+          <div>
+            <label class="text-[11px] font-semibold text-slate-600 block mb-1">
+              ${state.lang === 'id' ? 'Nama Lengkap Pemesan' : 'Buyer Full Name'}
+            </label>
+            <input
+              type="text"
+              value="${state.buyerName}"
+              oninput="state.buyerName = this.value"
+              placeholder="${state.lang === 'id' ? 'Contoh: Raka Pratama' : 'e.g. Raka Pratama'}"
+              class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-transit-blue"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onclick="setFulfillmentMethod('pickup')"
+              class="p-2 rounded-xl border text-left transition-all ${
+                state.fulfillmentMethod === 'pickup'
+                  ? 'bg-softyellow-cream border-softyellow-gold text-transit-blue'
+                  : 'bg-white border-slate-200 text-slate-600'
+              }"
+            >
+              <div class="text-[11px] font-bold">${state.lang === 'id' ? 'Ambil di Halte' : 'Shelter Pickup'}</div>
+              <div class="text-[10px] text-emerald-700 font-semibold">${state.lang === 'id' ? 'Gratis (Rp0)' : 'Free (Rp0)'}</div>
+            </button>
+
+            <button
+              type="button"
+              onclick="setFulfillmentMethod('courier')"
+              class="p-2 rounded-xl border text-left transition-all ${
+                state.fulfillmentMethod === 'courier'
+                  ? 'bg-softyellow-cream border-softyellow-gold text-transit-blue'
+                  : 'bg-white border-slate-200 text-slate-600'
+              }"
+            >
+              <div class="text-[11px] font-bold">${state.lang === 'id' ? 'Kirim Kurir' : 'Courier Delivery'}</div>
+              <div class="text-[10px] text-slate-500 font-semibold">Rp15.000</div>
+            </button>
+          </div>
+
+          ${state.fulfillmentMethod === 'pickup' ? `
+            <div>
+              <label class="text-[11px] font-semibold text-slate-600 block mb-1">
+                ${state.lang === 'id' ? 'Pilih Titik Halte Utama' : 'Select Main Shelter Hub'}
+              </label>
+              <select onchange="state.pickupHub = this.value" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-white focus:outline-none focus:border-transit-blue">
+                <option value="Halte Stasiun Kereta Kota" ${state.pickupHub === 'Halte Stasiun Kereta Kota' ? 'selected' : ''}>Halte Stasiun Kereta Kota (Hub Utama)</option>
+                <option value="Halte Terminal Baranangsiang" ${state.pickupHub === 'Halte Terminal Baranangsiang' ? 'selected' : ''}>Halte Terminal Baranangsiang</option>
+                <option value="Terminal Bubulak" ${state.pickupHub === 'Terminal Bubulak' ? 'selected' : ''}>Terminal Bubulak</option>
+              </select>
+            </div>
+          ` : ''}
+
+          <div>
+            <label class="text-[11px] font-semibold text-slate-600 block mb-1">
+              ${state.lang === 'id' ? 'Metode Pembayaran' : 'Payment Method'}
+            </label>
+            <select onchange="state.paymentMethod = this.value" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs bg-white focus:outline-none focus:border-transit-blue">
+              <option value="QRIS Bis Kita" ${state.paymentMethod === 'QRIS Bis Kita' ? 'selected' : ''}>QRIS (Semua E-Wallet dan Mobile Banking)</option>
+              <option value="Transfer Virtual Account" ${state.paymentMethod === 'Transfer Virtual Account' ? 'selected' : ''}>Virtual Account (Mandiri, BCA, BNI, BRI)</option>
+              <option value="Tap Kartu di Loket Halte" ${state.paymentMethod === 'Tap Kartu di Loket Halte' ? 'selected' : ''}>Tap Kartu Uang Elektronik di Loket Halte</option>
+            </select>
+          </div>
+        </div>
+      `;
+
+      footer.innerHTML = `
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between text-slate-600">
+            <span>Subtotal</span>
+            <span class="font-semibold">${formatIDR(subtotal)}</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>${state.lang === 'id' ? 'Biaya Pengiriman atau Ambil' : 'Delivery or Pickup Fee'}</span>
+            <span class="font-semibold">${shippingFee === 0 ? (state.lang === 'id' ? 'Gratis' : 'Free') : formatIDR(shippingFee)}</span>
+          </div>
+          <div class="flex justify-between font-display font-extrabold text-sm text-transit-blue pt-1 border-t border-softyellow-gold">
+            <span>Total</span>
+            <span>${formatIDR(total)}</span>
+          </div>
+        </div>
+        <button
+          onclick="submitCheckoutOrder()"
+          class="w-full py-2.5 rounded-xl bg-transit-blue hover:bg-transit-royal text-white font-display font-bold text-xs shadow-sm transition-all"
+        >
+          ${state.lang === 'id' ? 'Buat Pesanan Sekarang' : 'Complete Order Now'}
+        </button>
+      `;
+    }
+
+    function submitCheckoutOrder() {
+      if (state.cart.length === 0) return;
+      const buyer = state.buyerName.trim() || (state.lang === 'id' ? 'Sahabat Komuter Bis Kita' : 'Bis Kita Commuter');
+      const { subtotal, shippingFee, total } = getCartTotals();
+
+      state.completedOrder = {
+        orderCode: 'BK-' + Math.floor(100000 + Math.random() * 900000),
+        buyerName: buyer,
+        items: JSON.parse(JSON.stringify(state.cart)),
+        subtotal,
+        shippingFee,
+        total,
+        fulfillmentLabel: state.fulfillmentMethod === 'pickup'
+          ? `Ambil di ${state.pickupHub}`
+          : 'Pengiriman Kurir Reguler',
+        paymentMethod: state.paymentMethod
+      };
+
+      state.cart = [];
+      updateCartBadges();
+      renderCartDrawer();
+      showToast(state.lang === 'id' ? 'Pesanan berhasil dibuat!' : 'Order placed successfully!');
+    }
+
+    function resetAfterOrder() {
+      state.completedOrder = null;
+      renderCartDrawer();
+      toggleCart(false);
+    }
+
+    // =========================================================================
+    // === SECTION: PRINTABLE ROUTE & ORDER SUMMARY MODAL                    ===
+    // =========================================================================
+    function openSummaryModal() {
+      const modal = document.getElementById('summaryModal');
+      const body = document.getElementById('summaryModalBody');
+      const corridor = CORRIDORS_DATA.find(c => c.id === state.selectedCorridorId) || CORRIDORS_DATA[0];
+      const { total } = getCartTotals();
+
+      body.innerHTML = `
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-transit-blue">BIS KITA COMMUTER PASS</span>
+            <h3 class="font-display font-extrabold text-base text-slate-900">
+              ${state.lang === 'id' ? 'Ringkasan Rute dan Belanja Merch' : 'Route and Merch Summary'}
+            </h3>
+          </div>
+          <button onclick="closeSummaryModal()" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-bold no-print">✕</button>
+        </div>
+
+        <div class="mt-3.5 space-y-3.5">
+          <div class="rounded-xl bg-softyellow-cream border border-softyellow-gold p-3.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-md bg-transit-blue text-softyellow-gold text-[10px] font-bold">${corridor.code}</span>
+              <span class="text-[11px] font-semibold text-softyellow-amber">${corridor.hours}</span>
+            </div>
+            <h4 class="font-display font-bold text-xs text-slate-900 mt-1.5">
+              ${state.lang === 'id' ? corridor.nameId : corridor.nameEn}
+            </h4>
+            <p class="text-[11px] text-slate-600 mt-1">
+              ${state.lang === 'id' ? 'Daftar Halte:' : 'Stops:'} ${corridor.stops.map(s => s.name).join(' → ')}
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+            <h4 class="font-display font-bold text-xs text-slate-900 mb-1.5">
+              ${state.lang === 'id' ? 'Ringkasan Keranjang Merchandise' : 'Merchandise Cart Summary'}
+            </h4>
+            ${state.cart.length === 0 && !state.completedOrder ? `
+              <p class="text-[11px] text-slate-500">${state.lang === 'id' ? 'Belum ada item merchandise di keranjang.' : 'No merchandise items in cart yet.'}</p>
+            ` : state.completedOrder ? `
+              <p class="text-[11px] text-emerald-700 font-bold mb-1">Order #${state.completedOrder.orderCode} — ${state.completedOrder.buyerName}</p>
+              <ul class="space-y-1 text-[11px] text-slate-700">
+                ${state.completedOrder.items.map(i => `<li>• ${i.qty}x ${i.nameId} (${i.variant}) — ${formatIDR(i.price * i.qty)}</li>`).join('')}
+              </ul>
+              <p class="text-xs font-extrabold text-transit-blue mt-2">Total: ${formatIDR(state.completedOrder.total)}</p>
+            ` : `
+              <ul class="space-y-1 text-[11px] text-slate-700">
+                ${state.cart.map(i => `<li>• ${i.qty}x ${i.nameId} (${i.variant}) — ${formatIDR(i.price * i.qty)}</li>`).join('')}
+              </ul>
+              <p class="text-xs font-extrabold text-transit-blue mt-2">Estimasi Total: ${formatIDR(total)}</p>
+            `}
+          </div>
+        </div>
+
+        <div class="mt-4 flex justify-end gap-2 no-print">
+          <button onclick="closeSummaryModal()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">
+            ${state.lang === 'id' ? 'Tutup' : 'Close'}
+          </button>
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-transit-blue hover:bg-transit-royal text-white text-xs font-bold">
+            ${state.lang === 'id' ? 'Cetak atau Simpan PDF' : 'Print or Save PDF'}
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSummaryModal() {
+      const modal = document.getElementById('summaryModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // === SECTION: INITIALIZATION                                           ===
+    // =========================================================================
+    function renderAll() {
+      renderHeroMedia();
+      renderMerchandiseGrid();
+      renderCorridorExplorer();
+      renderBoardingFlow();
+      updateCartBadges();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTranslations();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
